@@ -13,6 +13,7 @@ class RefResolver
     public $url;
     /** @var null|RefResolver */
     private $rootResolver;
+    private int $maxNestLevel = 200; //Change this via options submitted to ::import if needed
 
     /**
      * @param mixed $resolutionScope
@@ -102,9 +103,10 @@ class RefResolver
      * RefResolver constructor.
      * @param JsonSchema $rootData
      */
-    public function __construct($rootData = null)
+    public function __construct($rootData = null, int $maxNestLevel = 200)
     {
         $this->rootData = $rootData;
+        $this->maxNestLevel = $maxNestLevel;
     }
 
     public function setRootData($rootData)
@@ -224,8 +226,8 @@ class RefResolver
      */
     public function preProcessReferences($data, Context $options, $nestingLevel = 0)
     {
-        if ($nestingLevel > 200) {
-            throw new Exception('Too deep nesting level', Exception::DEEP_NESTING);
+        if ($nestingLevel > $this->maxNestLevel) { //Updated due to specific recursion depth from Amazon product JSON Schemas - yep 200 was not enough
+            throw new Exception('Too deep nesting level. Nesting / Recursion level (' . $nestingLevel . ') exceeds ' . $this->maxNestLevel , Exception::DEEP_NESTING);
         }
         if (is_array($data)) {
             foreach ($data as $key => $item) {

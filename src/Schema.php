@@ -165,7 +165,7 @@ class Schema extends JsonSchema implements MetaHolder, SchemaContract, HasDefaul
         $options->import = true;
 
         if ($options->refResolver === null) {
-            $options->refResolver = new RefResolver($data);
+            $options->refResolver = new RefResolver($data, $options->maxNestLevel ?? Context::DEFAULT_MAX_NEST);
         } else {
             $options->refResolver->setRootData($data);
         }
