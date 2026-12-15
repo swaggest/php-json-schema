@@ -17,6 +17,8 @@ class UniqueItems
         foreach ($data as $value) {
             if (is_array($value) || $value instanceof \stdClass) {
                 $value = json_encode($value);
+            } elseif ($value === null) {
+                $value = '_N';
             } elseif (is_bool($value)) {
                 $value = '_B' . $value;
             } elseif (is_string($value)) {
